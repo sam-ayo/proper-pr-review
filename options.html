@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PR in vscode.dev — Options</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #1c2024;
+        --muted: #6b7280;
+        --bg: #ffffff;
+        --card: #f6f8fa;
+        --border: #d0d7de;
+        --accent: #1f7fe0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #e6edf3;
+          --muted: #9198a1;
+          --bg: #0d1117;
+          --card: #161b22;
+          --border: #30363d;
+          --accent: #2f9bff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+        margin: 0;
+        padding: 20px;
+        min-width: 320px;
+      }
+      h1 { font-size: 15px; margin: 0 0 2px; }
+      p.sub { color: var(--muted); margin: 0 0 18px; }
+      fieldset {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 0 0 14px;
+        background: var(--card);
+      }
+      legend { padding: 0 6px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+      label.row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; cursor: pointer; }
+      label.row input { margin-top: 2px; accent-color: var(--accent); }
+      .name { font-weight: 500; }
+      .hint { color: var(--muted); font-size: 12.5px; }
+      #status {
+        height: 16px; font-size: 12.5px; color: var(--accent);
+        opacity: 0; transition: opacity 0.15s; margin-top: 2px;
+      }
+      #status.show { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <h1>PR in vscode.dev</h1>
+    <p class="sub">Where should a pull request open when you click the toolbar icon?</p>
+
+    <fieldset>
+      <legend>Target</legend>
+      <label class="row">
+        <input type="radio" name="target" value="web" />
+        <span>
+          <span class="name">vscode.dev (web)</span><br />
+          <span class="hint">Opens vscode.dev in the browser — no install needed.</span>
+        </span>
+      </label>
+      <label class="row">
+        <input type="radio" name="target" value="desktop" />
+        <span>
+          <span class="name">Desktop VS Code</span><br />
+          <span class="hint">Uses the <code>vscode://</code> handler and the GitHub Pull Requests extension.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Behavior</legend>
+      <label class="row">
+        <input type="checkbox" id="newTab" />
+        <span>
+          <span class="name">Open in a new tab</span><br />
+          <span class="hint">Web target only. Off = navigate the current tab.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    <div id="status">Saved</div>
+    <script src="options.js"></script>
+  </body>
+</html>
